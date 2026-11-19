@@ -38,8 +38,6 @@ After:
 Internet → Xfinity Gateway in Bridge Mode → Deco Router → Switch / Clients
 ```
 
-![Phase 1 network diagram](../../diagrams/01-phase-1-previous-network-xfinity.png)
-
 ---
 
 ## Phase Documentation

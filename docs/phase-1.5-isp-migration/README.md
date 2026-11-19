@@ -37,8 +37,6 @@ After:
 Internet → ONT → AT&T Gateway with IP Passthrough → Deco Router → Clients
 ```
 
-![Phase 1.5 ISP migration diagram](../../diagrams/02-phase-1-5-isp-migration-att.png)
-
 ---
 
 ## Phase Documentation

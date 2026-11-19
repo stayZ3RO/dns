@@ -60,8 +60,6 @@ Trusted LAN Clients
 Self-hosted RustDesk Server
 ```
 
-![Phase 6.5 RustDesk on Proxmox diagram](../../diagrams/08-phase-6-5-rustdesk-proxmox.png)
-
 ---
 
 ## Phase Documentation

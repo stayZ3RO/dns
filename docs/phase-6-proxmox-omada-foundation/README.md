@@ -41,7 +41,7 @@ Proxmox Host - 192.0.2.80
     └── Blackbox Exporter
 ```
 
-![Phase 6 Proxmox service migration diagram](../../diagrams/07-phase-6-proxmox-service-migration.png)
+![Project 1 foundation at closeout](../../diagrams/home-network-infra-lab-foundation.svg)
 
 ---
 

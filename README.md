@@ -53,41 +53,15 @@ The completed scope includes centralized DNS, Pi-hole high availability, Unbound
 
 ---
 
-## Final Architecture 🏗️
+## Final Architecture
 
 The completed lab provides a documented home infrastructure foundation with high-availability DNS, local recursive resolution, monitoring, alerting, secure remote access, and Proxmox-hosted core services.
 
----
+![Project 1 foundation at closeout](diagrams/home-network-infra-lab-foundation.svg)
 
-### Network and DNS Path
+![DNS resolution and VIP failover](diagrams/dns-resolution-and-failover-flow.svg)
 
-![Network and DNS Path](diagrams/network-and-dns-path.png)
-
----
-
-### Proxmox Service Layer
-
-![Proxmox Service Layer](diagrams/proxmox-service-layer.png)
-
----
-
-### Remote Administration
-
-![Remote Administration](diagrams/remote-administration.png)
-
----
-
-### DNS Resolution and Failover Flow
-
-![DNS Resolution and Failover Flow](diagrams/dns-resolution-and-failover-flow.png)
-
----
-
-### Final Infrastructure Foundation
-
-![Home Network Infrastructure Lab Foundation](diagrams/home-network-infra-lab-foundation.png)
-
-> Lab addresses in tracked text use the RFC 5737 documentation range `192.0.2.0/24`, and machine names use generic roles. These examples preserve the relationships in the recorded layout and are not live connection details. Existing images are unchanged and need a separate visual review.
+> Lab addresses in tracked text and diagrams use the RFC 5737 documentation range `192.0.2.0/24`, and machine names use generic roles. These examples preserve the relationships in the recorded layout and are not live connection details.
 
 ---
 
@@ -123,18 +97,9 @@ The completed lab provides a documented home infrastructure foundation with high
 ---
 ---
 
-## Architecture Diagrams 🗺️
+## Architecture Diagrams
 
-| Phase | Diagram |
-|---|---|
-| Phase 1, Previous Network / Xfinity | [01-phase-1-previous-network-xfinity.png](diagrams/01-phase-1-previous-network-xfinity.png) |
-| Phase 1.5, ISP Migration / AT&T Fiber | [02-phase-1-5-isp-migration-att.png](diagrams/02-phase-1-5-isp-migration-att.png) |
-| Phase 2, DNS Control | [03-phase-2-dns-control.png](diagrams/03-phase-2-dns-control.png) |
-| Phase 3, High Availability DNS | [04-phase-3-ha-dns.png](diagrams/04-phase-3-ha-dns.png) |
-| Phase 4, Monitoring & Alerting | [05-phase-4-monitoring-alerting.png](diagrams/05-phase-4-monitoring-alerting.png) |
-| Phase 5, Tailscale Remote Access | [06-phase-5-remote-access-tailscale.png](diagrams/06-phase-5-remote-access-tailscale.png) |
-| Phase 6, Proxmox Service Migration | [07-phase-6-proxmox-service-migration.png](diagrams/07-phase-6-proxmox-service-migration.png) |
-| Phase 6.5, RustDesk on Proxmox | [08-phase-6-5-rustdesk-proxmox.png](diagrams/08-phase-6-5-rustdesk-proxmox.png) |
+Both diagrams, their scope and the per-phase text diagrams are listed in [diagrams/README.md](diagrams/README.md).
 
 ---
 

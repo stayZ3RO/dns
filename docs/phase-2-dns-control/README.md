@@ -33,8 +33,6 @@ The goal was to route client DNS through a self-managed DNS service instead of r
 Internet → Deco Router → Pi-hole DNS → Clients
 ```
 
-![Phase 2 DNS control diagram](../../diagrams/03-phase-2-dns-control.png)
-
 ---
 
 ## Phase Documentation
