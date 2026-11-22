@@ -60,12 +60,9 @@ def classify(ip_text):
         return None
     return "public IPv4 address"
 
-def main():
-    allow = load_allow()
-    findings, images = [], []
-    for path in tracked_files():
-        if path.suffix.lower() in IMAGE_EXT:
-            images.append(path)
+def scan(paths, allow):
+    findings = []
+    for path in paths:
         if path.suffix.lower() in TEXT_SKIP or not path.is_file():
             continue
         try:
@@ -89,6 +86,12 @@ def main():
                     findings.append((path, n, kind, v))
             for m in INTERNAL_HOST.finditer(line):
                 findings.append((path, n, "internal machine alias (use a generic role)", m.group(0)))
+    return findings
+
+def main():
+    paths = tracked_files()
+    findings = scan(paths, load_allow())
+    images = [path for path in paths if path.suffix.lower() in IMAGE_EXT]
     for path, n, kind, v in findings:
         print(f"::error file={path},line={n}::{kind} found (value hidden in the log)")
         print(f"FINDING {path}:{n}: {kind}")
