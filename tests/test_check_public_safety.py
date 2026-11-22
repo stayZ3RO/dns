@@ -61,7 +61,6 @@ class ScanTests(unittest.TestCase):
             (self.path, 3, "RFC 1918 address (use a documentation address)", PRIVATE)
         ])
 
-    @unittest.expectedFailure
     def test_escaped_private(self):
         escaped = PRIVATE.replace(".", r"\.")
         self.path.write_text(escaped)
