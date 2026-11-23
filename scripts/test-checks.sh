@@ -4,49 +4,11 @@ root=$(cd "$(dirname "$0")/.." && pwd)
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
-run_checks() (
-    echo "Markdown files found:"
-    find . -name "*.md" | sort || true
-
-    echo "Checking for files that should not be committed..."
-    FOUND="$(find . \
-      -path "./.git" -prune -o \
-      \( \
-        -name ".env" -o \
-        -name ".env.local" -o \
-        -name ".env.production" -o \
-        -name ".env.*" -o \
-        -name "*.pem" -o \
-        -name "*.key" -o \
-        -name "*.p12" -o \
-        -name "*.pfx" -o \
-        -name "id_rsa" -o \
-        -name "id_ed25519" \
-      \) -print)"
-    if [ -n "$FOUND" ]; then
-      echo "Potential sensitive files found:"
-      echo "$FOUND"
-      exit 1
-    fi
-    echo "No obvious sensitive files found."
-
-    EMPTY_MD="$(find . -name "*.md" -type f -empty -print)"
-    if [ -n "$EMPTY_MD" ]; then
-      echo "Empty Markdown files found:"
-      echo "$EMPTY_MD"
-      exit 1
-    fi
-    echo "No empty Markdown files found."
-
-    python3 scripts/check-public-safety.py || exit $?
-
-    python3 scripts/check-relative-links.py
-)
-
 for kind in empty sensitive address link; do
     git clone -q --local "$root" "$tmp/$kind"
     cd "$tmp/$kind"
-    run_checks > "$tmp/output"
+    cp "$root/scripts/check.sh" scripts/check.sh
+    bash scripts/check.sh > "$tmp/output"
     echo "PASS clean: $kind"
     case "$kind" in
         empty) touch fixture.md; expected='Empty Markdown files found:' ;;
@@ -61,7 +23,7 @@ for kind in empty sensitive address link; do
             git add fixture.md
             expected='Missing local link target: missing-target.md' ;;
     esac
-    if run_checks > "$tmp/output" 2>&1; then
+    if bash scripts/check.sh > "$tmp/output" 2>&1; then
         echo "FAIL: $kind fixture passed" >&2
         exit 1
     fi
