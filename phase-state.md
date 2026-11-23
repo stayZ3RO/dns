@@ -52,17 +52,7 @@ HA DNS
 
 ## Completed Phase Structure
 
-| Phase | Status | Focus |
-|---|---|---|
-| Phase 1 | Complete | Network control |
-| Phase 1.5 | Complete | ISP migration |
-| Phase 2 | Complete | DNS control |
-| Phase 3 | Complete | HA DNS |
-| Phase 4 | Complete | Monitoring and alerting |
-| Phase 5 | Complete | Tailscale remote access |
-| Phase 5.5 | Complete | Tailscale subnet router |
-| Phase 6 | Complete | Proxmox and service migration |
-| Phase 6.5 | Complete | RustDesk and VM hardening |
+See the [phase documentation table](README.md#phase-documentation-).
 
 ---
 
