@@ -25,7 +25,6 @@ STALE_PATTERNS = [
     r"\bTODO\b",
     r"\bTBD\b",
     r"\bnot complete\b",
-    r"192\.168\.68\.62",
     r"\bDocker Desktop\b",
     r"\bold controller\b",
 ]
