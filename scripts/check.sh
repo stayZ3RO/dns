@@ -38,3 +38,4 @@ echo "No empty Markdown files found."
 python3 scripts/check-public-safety.py
 
 python3 scripts/check-relative-links.py
+python3 scripts/check-phase-index.py
