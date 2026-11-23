@@ -40,7 +40,7 @@ See the [historical service layout at closeout](docs/project-closeout.md#final-p
 
 ## Completed Phase Structure
 
-See the [phase documentation table](README.md#phase-documentation-).
+See the [phase documentation table](README.md#phase-documentation).
 
 ---
 
