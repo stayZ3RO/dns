@@ -15,7 +15,7 @@ from pathlib import Path
 TEXT_SKIP = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".pdf", ".ico", ".woff", ".woff2", ".zip"}
 IMAGE_EXT = {".png", ".jpg", ".jpeg", ".gif", ".webp"}
 MAC = re.compile(r"(?<![0-9A-Fa-f:.-])(?:[0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}(?![0-9A-Fa-f:-])")
-IPV4 = re.compile(r"(?<![\w.])(\d{1,3}(?:\.\d{1,3}){3})(?![\w]|\.\d)")
+IPV4 = re.compile(r"(?<![\w.])(\d{1,3}(?:\\?\.\d{1,3}){3})(?![\w]|\\?\.\d)")
 PLACEHOLDER_MACS = {"aa:bb:cc:dd:ee:ff", "00:00:00:00:00:00", "ff:ff:ff:ff:ff:ff", "xx:xx:xx:xx:xx:xx"}
 DOC_NETS = [ipaddress.ip_network(n) for n in ("192.0.2.0/24", "198.51.100.0/24", "203.0.113.0/24")]
 # Numeric network values avoid putting real LAN address literals in this file.
@@ -60,12 +60,9 @@ def classify(ip_text):
         return None
     return "public IPv4 address"
 
-def main():
-    allow = load_allow()
-    findings, images = [], []
-    for path in tracked_files():
-        if path.suffix.lower() in IMAGE_EXT:
-            images.append(path)
+def scan(paths, allow):
+    findings = []
+    for path in paths:
         if path.suffix.lower() in TEXT_SKIP or not path.is_file():
             continue
         try:
@@ -83,12 +80,18 @@ def main():
                 findings.append((path, n, "MAC address", v))
             for m in IPV4.finditer(line):
                 v = m.group(1)
-                kind = classify(v)
+                kind = classify(v.replace(r"\.", "."))
                 private = kind is not None and kind.startswith("RFC 1918")
                 if kind and (private or (v not in allow and f"{path}:{v}" not in allow)):
                     findings.append((path, n, kind, v))
             for m in INTERNAL_HOST.finditer(line):
                 findings.append((path, n, "internal machine alias (use a generic role)", m.group(0)))
+    return findings
+
+def main():
+    paths = tracked_files()
+    findings = scan(paths, load_allow())
+    images = [path for path in paths if path.suffix.lower() in IMAGE_EXT]
     for path, n, kind, v in findings:
         print(f"::error file={path},line={n}::{kind} found (value hidden in the log)")
         print(f"FINDING {path}:{n}: {kind}")
