@@ -33,7 +33,7 @@ It documents a resilient foundation for DNS, monitoring, alerting, secure remote
 
 ## Final Project 1 State (Historical Snapshot)
 
-This was the Project 1 layout at closeout, before the managed-router and later UniFi cutovers. It is not a current host map. Omada is retired, monitoring now runs on VM 294, and the current network core is documented in [netlab](https://github.com/stayZ3RO/netlab).
+This was the Project 1 layout at closeout, before the managed-router and later UniFi cutovers. See [netlab](https://github.com/stayZ3RO/netlab) for the current network core.
 
 ```text
 AT&T Fiber / ONT
