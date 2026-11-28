@@ -14,15 +14,15 @@ Managed routing and switching moved to the follow-up [netlab project](https://gi
 
 | Phase | Status | Focus |
 |---|---|---|
-| Phase 1, Network Control | Complete | Baseline home network control and topology |
-| Phase 1.5, ISP Migration | Complete | Xfinity to AT&T Fiber migration |
-| Phase 2, DNS Control | Complete | Centralized DNS with Pi-hole |
-| Phase 3, High Availability DNS | Complete | Keepalived, Gravity Sync (since replaced by Nebula Sync), and Unbound |
-| Phase 4, Monitoring & Alerting | Complete | Prometheus, Grafana, Alertmanager, Discord alerts |
-| Phase 5, Tailscale Remote Access | Complete | Private remote administration |
-| Phase 5.5, Tailscale Subnet Router | Complete | Remote LAN access through Tailscale subnet routing |
-| Phase 6, Proxmox, Omada & Docker Monitoring | Complete | Virtualization and service hosting foundation. The Omada controller is retired. |
-| Phase 6.5, RustDesk Remote Access & VM Hardening | Complete | RustDesk, SSH hardening, Docker retention, Portainer Agent (no longer current), backups |
+| [Phase 1, Network Control](docs/phase-1-network-control/) | Complete | Baseline home network control and topology |
+| [Phase 1.5, ISP Migration](docs/phase-1.5-isp-migration/) | Complete | Xfinity to AT&T Fiber migration |
+| [Phase 2, DNS Control](docs/phase-2-dns-control/) | Complete | Centralized DNS with Pi-hole |
+| [Phase 3, High Availability DNS](docs/phase-3-ha-dns/) | Complete | Keepalived, Gravity Sync (since replaced by Nebula Sync), and Unbound |
+| [Phase 4, Monitoring & Alerting](docs/phase-4-monitoring-alerting/) | Complete | Prometheus, Grafana, Alertmanager, Discord alerts |
+| [Phase 5, Tailscale Remote Access](docs/phase-5-tailscale-remote-access/) | Complete | Private remote administration |
+| [Phase 5.5, Tailscale Subnet Router](docs/phase-5.5-tailscale-subnet-router/) | Complete | Remote LAN access through Tailscale subnet routing |
+| [Phase 6, Proxmox, Omada & Docker Monitoring](docs/phase-6-proxmox-omada-foundation/) | Complete | Virtualization and service hosting foundation. The Omada controller is retired. |
+| [Phase 6.5, RustDesk Remote Access & VM Hardening](docs/phase-6.5-rustdesk-remote-access/) | Complete | RustDesk, SSH hardening, Docker retention, Portainer Agent (no longer current), backups |
 
 ---
 
