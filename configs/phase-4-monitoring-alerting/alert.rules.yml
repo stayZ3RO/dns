@@ -28,6 +28,16 @@ groups:
           summary: "Both monitored nodes are down"
           description: "Both Pi nodes are unreachable from Prometheus."
 
+      # Missing probe series are not failures; monitor scrape health separately.
+      - alert: DNSNodeProbeFailed
+        expr: probe_success{job="dns_nodes"} == 0
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Direct DNS node probe failed"
+          description: "DNS is not answering on {{ $labels.instance }}."
+
       - alert: HighCPUUsage
         expr: 100 - (avg by (instance) (rate(node_cpu_seconds_total{job="node",mode="idle"}[5m])) * 100) > 85
         for: 15m
