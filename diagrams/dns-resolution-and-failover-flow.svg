@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="760" viewBox="0 0 1500 760" role="img" aria-label="DNS resolution and VIP failover">
+  <title>DNS resolution and VIP failover</title>
+  <style>
+    .bg { fill: #0d1117; }
+    .box { fill: #161b22; stroke: #30363d; stroke-width: 1; }
+    .boxa { fill: #161b22; stroke: #3fb950; stroke-width: 1.2; }
+    .boxd { fill: #0d1117; stroke: #6e7681; stroke-width: 1; stroke-dasharray: 4 3; }
+    .panel { fill: #11161d; stroke: #30363d; stroke-width: 1; }
+    .grp { fill: none; stroke: #58a6ff; stroke-width: 1; stroke-opacity: 0.55; }
+    .rule { stroke: #30363d; stroke-width: 1; }
+    .l { fill: none; stroke-width: 1.5; }
+    .lan { stroke: #58a6ff; }
+    .wan { stroke: #8b949e; }
+    .dns { stroke: #3fb950; }
+    .ts { stroke: #bc8cff; stroke-dasharray: 5 3; }
+    .mon { stroke: #d29922; stroke-dasharray: 5 3; }
+    .off { stroke: #6e7681; stroke-dasharray: 3 3; }
+    text { font-family: 'JetBrains Mono','SF Mono',Menlo,Consolas,'DejaVu Sans Mono','Liberation Mono',monospace; font-size: 11px; fill: #e6edf3; }
+    .title { font-size: 20px; font-weight: 700; }
+    .name { font-size: 13px; font-weight: 700; }
+    .h { font-size: 12px; font-weight: 700; }
+    .m { fill: #8b949e; }
+    .d { fill: #6e7681; }
+    .s { font-size: 10px; }
+    .b { font-weight: 700; }
+    .cl { fill: #58a6ff; }
+    .cd { fill: #3fb950; }
+    .ct { fill: #bc8cff; }
+    .cm { fill: #d29922; }
+    .cg { fill: #6e7681; }
+  </style>
+  <rect width="1500" height="760" class="bg"/>
+    <text x="32" y="44" class="title">DNS resolution and VIP failover</text>
+    <text x="32" y="66" class="m">Project 1 HA DNS, Phase 3, as tested before closeout on 2026-05-03. Clients only know the VIP; Keepalived moves it.</text>
+    <text x="32" y="82" class="d">Historical record. Addresses are RFC 5737 examples and devices are shown by role.</text>
+    <rect x="32" y="110" width="690" height="470" rx="6" class="panel"/>
+    <text x="46" y="132" class="h">Normal</text>
+    <text x="46" y="148" class="m s">dns-primary owns the VIP. dns-secondary waits with the same config.</text>
+  <g id="normal-client">
+    <rect x="52" y="170" width="200" height="72" rx="6" class="box"/>
+    <text x="62" y="189" class="name">Client</text>
+    <text x="62" y="205" class="m">DNS from DHCP:</text>
+    <text x="62" y="219" class="cd">192.0.2.20</text>
+  </g>
+  <g id="normal-vip">
+    <rect x="282" y="170" width="190" height="72" rx="6" class="boxa"/>
+    <text x="292" y="189" class="name">DNS VIP</text>
+    <text x="292" y="205" class="cd">192.0.2.20:53</text>
+    <text x="292" y="219" class="m">floating address</text>
+  </g>
+    <polyline points="252,206 282,206" class="l dns"/>
+    <text x="267" y="198" class="cd s b" text-anchor="middle">1</text>
+  <g id="normal-active">
+    <rect x="52" y="290" width="200" height="100" rx="6" class="boxa"/>
+    <text x="62" y="309" class="name">dns-primary</text>
+    <text x="62" y="325" class="m">192.0.2.60</text>
+    <text x="62" y="339" class="cd">Keepalived MASTER</text>
+    <text x="62" y="353" class="m">holds the VIP</text>
+    <text x="62" y="367" class="m">Pi-hole answers</text>
+  </g>
+  <g id="normal-standby">
+    <rect x="502" y="290" width="200" height="100" rx="6" class="boxd"/>
+    <text x="512" y="309" class="name">dns-secondary</text>
+    <text x="512" y="325" class="m">192.0.2.61</text>
+    <text x="512" y="339" class="d">Keepalived BACKUP</text>
+    <text x="512" y="353" class="m">no VIP</text>
+    <text x="512" y="367" class="m"></text>
+  </g>
+    <polyline points="377,242 377,266 152,266 152,290" class="l dns"/>
+    <text x="264" y="260" class="cd s b" text-anchor="middle">2</text>
+  <g id="normal-pihole">
+    <rect x="52" y="420" width="200" height="58" rx="6" class="box"/>
+    <text x="62" y="439" class="name">Pi-hole</text>
+    <text x="62" y="455" class="m">blocklist check</text>
+    <text x="62" y="469" class="m">answers blocked names</text>
+  </g>
+    <polyline points="152,390 152,420" class="l dns"/>
+    <text x="160" y="410" class="cd s b">3</text>
+  <g id="normal-unbound">
+    <rect x="282" y="420" width="190" height="58" rx="6" class="box"/>
+    <text x="292" y="439" class="name">Unbound</text>
+    <text x="292" y="455" class="m">local, 127.0.0.1#5335</text>
+    <text x="292" y="469" class="m">same node</text>
+  </g>
+    <polyline points="252,449 282,449" class="l dns"/>
+    <text x="267" y="441" class="cd s b" text-anchor="middle">4</text>
+  <g id="normal-roots">
+    <rect x="282" y="506" width="190" height="58" rx="6" class="boxd"/>
+    <text x="292" y="525" class="name">Root, TLD and</text>
+    <text x="292" y="541" class="m">authoritative servers</text>
+  </g>
+    <polyline points="377,478 377,506" class="l dns"/>
+    <text x="385" y="498" class="cd s b">5</text>
+    <rect x="778" y="110" width="690" height="470" rx="6" class="panel"/>
+    <text x="792" y="132" class="h">Primary down</text>
+    <text x="792" y="148" class="m s">Test: keepalived stopped on the active node. The VIP moved to dns-secondary.</text>
+  <g id="primar-client">
+    <rect x="798" y="170" width="200" height="72" rx="6" class="box"/>
+    <text x="808" y="189" class="name">Client</text>
+    <text x="808" y="205" class="m">DNS from DHCP:</text>
+    <text x="808" y="219" class="cd">192.0.2.20</text>
+  </g>
+  <g id="primar-vip">
+    <rect x="1028" y="170" width="190" height="72" rx="6" class="boxa"/>
+    <text x="1038" y="189" class="name">DNS VIP</text>
+    <text x="1038" y="205" class="cd">192.0.2.20:53</text>
+    <text x="1038" y="219" class="m">floating address</text>
+  </g>
+    <polyline points="998,206 1028,206" class="l dns"/>
+    <text x="1013" y="198" class="cd s b" text-anchor="middle">1</text>
+  <g id="primar-active">
+    <rect x="1248" y="290" width="200" height="100" rx="6" class="boxa"/>
+    <text x="1258" y="309" class="name">dns-secondary</text>
+    <text x="1258" y="325" class="m">192.0.2.61</text>
+    <text x="1258" y="339" class="cd">Keepalived MASTER</text>
+    <text x="1258" y="353" class="m">holds the VIP</text>
+    <text x="1258" y="367" class="m">Pi-hole answers</text>
+  </g>
+  <g id="primar-standby">
+    <rect x="798" y="290" width="200" height="100" rx="6" class="boxd"/>
+    <text x="808" y="309" class="name">dns-primary</text>
+    <text x="808" y="325" class="m">192.0.2.60</text>
+    <text x="808" y="339" class="d">keepalived stopped</text>
+    <text x="808" y="353" class="m">no VIP</text>
+    <text x="808" y="367" class="m"></text>
+  </g>
+    <polyline points="1123,242 1123,266 1348,266 1348,290" class="l dns"/>
+    <text x="1235" y="260" class="cd s b" text-anchor="middle">2</text>
+  <g id="primar-pihole">
+    <rect x="1248" y="420" width="200" height="58" rx="6" class="box"/>
+    <text x="1258" y="439" class="name">Pi-hole</text>
+    <text x="1258" y="455" class="m">blocklist check</text>
+    <text x="1258" y="469" class="m">answers blocked names</text>
+  </g>
+    <polyline points="1348,390 1348,420" class="l dns"/>
+    <text x="1356" y="410" class="cd s b">3</text>
+  <g id="primar-unbound">
+    <rect x="1028" y="420" width="190" height="58" rx="6" class="box"/>
+    <text x="1038" y="439" class="name">Unbound</text>
+    <text x="1038" y="455" class="m">local, 127.0.0.1#5335</text>
+    <text x="1038" y="469" class="m">same node</text>
+  </g>
+    <polyline points="1248,449 1218,449" class="l dns"/>
+    <text x="1233" y="441" class="cd s b" text-anchor="middle">4</text>
+  <g id="primar-roots">
+    <rect x="1028" y="506" width="190" height="58" rx="6" class="boxd"/>
+    <text x="1038" y="525" class="name">Root, TLD and</text>
+    <text x="1038" y="541" class="m">authoritative servers</text>
+  </g>
+    <polyline points="1123,478 1123,506" class="l dns"/>
+    <text x="1131" y="498" class="cd s b">5</text>
+    <rect x="32" y="600" width="690" height="140" rx="6" class="panel"/>
+    <text x="46" y="622" class="h">Steps</text>
+    <line x1="46" y1="632" x2="708" y2="632" class="rule"/>
+    <text x="46" y="648" class="m">1 Client sends the query to the VIP, never to a node.</text>
+    <text x="46" y="665" class="m">2 The node that holds the VIP receives it.</text>
+    <text x="46" y="682" class="m">3 Pi-hole answers blocked names itself.</text>
+    <text x="46" y="699" class="m">4 Other names go to that node's own Unbound.</text>
+    <text x="46" y="716" class="m">5 Unbound resolves from the roots down; no public forwarder.</text>
+    <rect x="778" y="600" width="690" height="140" rx="6" class="panel"/>
+    <text x="792" y="622" class="h">Failover test, Phase 3</text>
+    <line x1="792" y1="632" x2="1454" y2="632" class="rule"/>
+    <text x="792" y="648" class="m">VIP confirmed on dns-primary before the test.</text>
+    <text x="792" y="665" class="m">keepalived stopped on dns-primary: VIP moved to dns-secondary.</text>
+    <text x="792" y="682" class="m">Client dig through the VIP still resolved.</text>
+    <text x="792" y="699" class="m">A blocked domain was still blocked after failover.</text>
+    <text x="792" y="716" class="m">Gravity Sync kept the Pi-hole config equal (now Nebula Sync).</text>
+</svg>

@@ -1,50 +1,42 @@
-# Architecture Diagrams 🗺️
+# Architecture Diagrams
 
-This folder contains the architecture diagrams for the completed Home Network Infrastructure Lab.
+Two diagrams record the completed Project 1 lab. Both are hand-written SVG
+files: edit them as text. Addresses are RFC 5737 documentation examples and
+devices are shown by role, as the
+[public safety checklist](../docs/public-safety-checklist.md) requires.
 
-The diagrams show how the environment evolved from a basic home network into a high-availability DNS, monitoring, secure remote access, and Proxmox-hosted infrastructure foundation.
+Both show the lab at closeout (2026-05-03). They are historical records,
+not the current network. The current network core is documented in the
+[netlab repository](https://github.com/stayZ3RO/netlab).
 
----
+## Project 1 foundation
 
-## Final Architecture
+![Project 1 foundation at closeout](home-network-infra-lab-foundation.svg)
 
-![Home Network Infrastructure Lab Foundation](home-network-infra-lab-foundation.png)
+Edge chain, the flat LAN behind the Deco router, the HA DNS pair, the
+Proxmox host with its guests, remote access through the Tailscale subnet
+router, and alert delivery.
 
----
+## DNS resolution and VIP failover
 
-## DNS Resolution and Failover Flow
+![DNS resolution and VIP failover](dns-resolution-and-failover-flow.svg)
 
-![DNS Resolution and Failover Flow](dns-resolution-and-failover-flow.png)
+The query path through the VIP, Pi-hole and each node's own Unbound, in the
+normal state and after the Phase 3 failover test.
 
----
+## Per-phase diagrams
 
-## Diagram Index
+Each phase page keeps its own text diagram:
 
-| Phase | Diagram | What It Shows |
-|---|---|---|
-| Phase 1 | [01-phase-1-previous-network-xfinity.png](01-phase-1-previous-network-xfinity.png) | Original Xfinity gateway and Deco routing baseline |
-| Phase 1.5 | [02-phase-1-5-isp-migration-att.png](02-phase-1-5-isp-migration-att.png) | AT&T Fiber migration with ONT and IP Passthrough |
-| Phase 2 | [03-phase-2-dns-control.png](03-phase-2-dns-control.png) | Pi-hole introduced as the network DNS control point |
-| Phase 3 | [04-phase-3-ha-dns.png](04-phase-3-ha-dns.png) | Dual Pi-hole nodes, Keepalived VIP, Gravity Sync, and Unbound |
-| Phase 4 | [05-phase-4-monitoring-alerting.png](05-phase-4-monitoring-alerting.png) | Prometheus, Grafana, Alertmanager, Blackbox, and Discord alerts |
-| Phase 5 | [06-phase-5-remote-access-tailscale.png](06-phase-5-remote-access-tailscale.png) | Tailscale secure remote administration path |
-| Phase 6 | [07-phase-6-proxmox-service-migration.png](07-phase-6-proxmox-service-migration.png) | Proxmox host, Omada Controller LXC, and monitoring VM migration |
-| Phase 6.5 | [08-phase-6-5-rustdesk-proxmox.png](08-phase-6-5-rustdesk-proxmox.png) | RustDesk server on Proxmox with VM hardening context |
-
----
-
-## Best Diagrams for Portfolio Review
-
-| Diagram | Why It Matters |
+| Phase | Page |
 |---|---|
-| [04-phase-3-ha-dns.png](04-phase-3-ha-dns.png) | Shows the HA DNS design and floating VIP |
-| [05-phase-4-monitoring-alerting.png](05-phase-4-monitoring-alerting.png) | Shows observability and alerting architecture |
-| [06-phase-5-remote-access-tailscale.png](06-phase-5-remote-access-tailscale.png) | Shows secure remote administration without public SSH |
-| [07-phase-6-proxmox-service-migration.png](07-phase-6-proxmox-service-migration.png) | Shows service migration from workstation dependency to Proxmox |
-| [home-network-infra-lab-foundation.png](home-network-infra-lab-foundation.png) | Shows the final completed infrastructure foundation |
-| [dns-resolution-and-failover-flow.png](dns-resolution-and-failover-flow.png) | Shows DNS resolution and failover behavior |
-
----
+| Phase 1 | [Network control](../docs/phase-1-network-control/README.md#architecture) |
+| Phase 3 | [HA DNS](../docs/phase-3-ha-dns/diagrams.md) |
+| Phase 4 | [Monitoring and alerting](../docs/phase-4-monitoring-alerting/README.md#monitoring-flow) |
+| Phase 5 | [Tailscale remote access](../docs/phase-5-tailscale-remote-access/README.md#remote-access-flow) |
+| Phase 5.5 | [Tailscale subnet router](../docs/phase-5.5-tailscale-subnet-router/README.md) |
+| Phase 6 | [Proxmox foundation](../docs/phase-6-proxmox-omada-foundation/diagrams.md) |
+| Phase 6.5 | [RustDesk and VM hardening](../docs/phase-6.5-rustdesk-remote-access/diagrams.md) |
 
 ## Scope Boundary
 

@@ -1,14 +1,22 @@
 # Phase 6 Diagrams: Proxmox, Omada & Monitoring Foundation
 
-## Phase 6 Proxmox Service Migration
+## Service Layout
 
-![Phase 6 Proxmox Service Migration](../../diagrams/07-phase-6-proxmox-service-migration.png)
+```text
+Proxmox Host - 192.0.2.80
+├── Omada Controller LXC - 192.0.2.10
+└── Docker Monitoring VM - 192.0.2.81
+    ├── Grafana
+    ├── Prometheus
+    ├── Alertmanager
+    └── Blackbox Exporter
+```
 
 ---
 
 ## Final Infrastructure Foundation
 
-![Home Network Infrastructure Lab Foundation](../../diagrams/home-network-infra-lab-foundation.png)
+![Project 1 foundation at closeout](../../diagrams/home-network-infra-lab-foundation.svg)
 
 ---
 

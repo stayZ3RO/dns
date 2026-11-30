@@ -41,8 +41,6 @@ Internal Infrastructure
   └── Core Lab Systems
 ```
 
-![Phase 5 Tailscale remote access diagram](../../diagrams/06-phase-5-remote-access-tailscale.png)
-
 ---
 
 ## Phase Documentation

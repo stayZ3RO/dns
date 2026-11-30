@@ -44,8 +44,6 @@ Alertmanager
 Discord Alerts
 ```
 
-![Phase 4 monitoring and alerting diagram](../../diagrams/05-phase-4-monitoring-alerting.png)
-
 ---
 
 ## Phase Documentation
