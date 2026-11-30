@@ -7,3 +7,8 @@ id_rsa*
 id_ed25519*
 *.p12
 *.pfx
+
+# Alertmanager webhook files (including local example staging)
+/alertmanager/secrets/
+/configs/phase-4-monitoring-alerting/alertmanager/secrets/
+*.secret

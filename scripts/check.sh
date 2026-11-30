@@ -39,3 +39,6 @@ python3 scripts/check-public-safety.py
 
 python3 scripts/check-relative-links.py
 python3 scripts/check-phase-index.py
+
+python3 scripts/check-secret-paths.py
+python3 scripts/test-secret-policy.py

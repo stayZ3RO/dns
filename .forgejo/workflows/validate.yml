@@ -102,3 +102,8 @@ jobs:
 
       - name: Check relative Markdown links
         run: python3 scripts/check-relative-links.py
+
+      - name: Webhook secret path policy
+        run: |
+          python3 scripts/check-secret-paths.py
+          python3 scripts/test-secret-policy.py
