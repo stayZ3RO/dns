@@ -40,7 +40,7 @@ dns-primary / dns-secondary
 Pi-hole + Unbound
 ```
 
-![Phase 3 HA DNS diagram](../../diagrams/04-phase-3-ha-dns.png)
+![DNS resolution and VIP failover](../../diagrams/dns-resolution-and-failover-flow.svg)
 
 ---
 

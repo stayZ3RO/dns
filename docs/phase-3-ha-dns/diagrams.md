@@ -1,14 +1,8 @@
 # Phase 3 Diagrams: High Availability DNS
 
-## Phase 3 HA DNS Architecture
-
-![Phase 3 HA DNS Architecture](../../diagrams/04-phase-3-ha-dns.png)
-
----
-
 ## DNS Resolution and Failover Flow
 
-![DNS Resolution and Failover Flow](../../diagrams/dns-resolution-and-failover-flow.png)
+![DNS resolution and VIP failover](../../diagrams/dns-resolution-and-failover-flow.svg)
 
 ---
 
@@ -17,7 +11,7 @@
 - Clients use a shared DNS virtual IP.
 - Keepalived moves the VIP between Pi-hole nodes during failover.
 - Each Pi-hole node uses its own local Unbound recursive resolver.
-- Gravity Sync keeps Pi-hole configuration aligned between nodes.
+- Gravity Sync kept Pi-hole configuration aligned between nodes. Nebula Sync replaced it later.
 - DNS remains available if the primary node is unavailable.
 
 ---

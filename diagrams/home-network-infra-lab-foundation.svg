@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="840" viewBox="0 0 1500 840" role="img" aria-label="Project 1 foundation, 2026-05-03">
+  <title>Project 1 foundation, 2026-05-03</title>
+  <style>
+    .bg { fill: #0d1117; }
+    .box { fill: #161b22; stroke: #30363d; stroke-width: 1; }
+    .boxa { fill: #161b22; stroke: #3fb950; stroke-width: 1.2; }
+    .boxd { fill: #0d1117; stroke: #6e7681; stroke-width: 1; stroke-dasharray: 4 3; }
+    .panel { fill: #11161d; stroke: #30363d; stroke-width: 1; }
+    .grp { fill: none; stroke: #58a6ff; stroke-width: 1; stroke-opacity: 0.55; }
+    .rule { stroke: #30363d; stroke-width: 1; }
+    .l { fill: none; stroke-width: 1.5; }
+    .lan { stroke: #58a6ff; }
+    .wan { stroke: #8b949e; }
+    .dns { stroke: #3fb950; }
+    .ts { stroke: #bc8cff; stroke-dasharray: 5 3; }
+    .mon { stroke: #d29922; stroke-dasharray: 5 3; }
+    .off { stroke: #6e7681; stroke-dasharray: 3 3; }
+    text { font-family: 'JetBrains Mono','SF Mono',Menlo,Consolas,'DejaVu Sans Mono','Liberation Mono',monospace; font-size: 11px; fill: #e6edf3; }
+    .title { font-size: 20px; font-weight: 700; }
+    .name { font-size: 13px; font-weight: 700; }
+    .h { font-size: 12px; font-weight: 700; }
+    .m { fill: #8b949e; }
+    .d { fill: #6e7681; }
+    .s { font-size: 10px; }
+    .b { font-weight: 700; }
+    .cl { fill: #58a6ff; }
+    .cd { fill: #3fb950; }
+    .ct { fill: #bc8cff; }
+    .cm { fill: #d29922; }
+    .cg { fill: #6e7681; }
+  </style>
+  <rect width="1500" height="840" class="bg"/>
+    <text x="32" y="44" class="title">Project 1 foundation, 2026-05-03</text>
+    <text x="32" y="66" class="m">Home lab at Project 1 closeout: one flat LAN behind the Deco router, HA DNS on two Raspberry Pis, services on one Proxmox host.</text>
+    <text x="32" y="82" class="d">Historical record, not the current network. Addresses are RFC 5737 examples and devices are shown by role.</text>
+  <g id="edge">
+  <g id="internet">
+    <rect x="32" y="110" width="230" height="44" rx="6" class="boxd"/>
+    <text x="42" y="129" class="name">Internet</text>
+  </g>
+  <g id="ont">
+    <rect x="32" y="182" width="230" height="58" rx="6" class="boxd"/>
+    <text x="42" y="201" class="name">Fiber ONT</text>
+    <text x="42" y="217" class="m">ISP, not managed by the lab</text>
+  </g>
+  <g id="isp-gw">
+    <rect x="32" y="268" width="230" height="72" rx="6" class="boxd"/>
+    <text x="42" y="287" class="name">ISP gateway</text>
+    <text x="42" y="303" class="m">IP Passthrough</text>
+    <text x="42" y="317" class="m">not managed by the lab</text>
+  </g>
+  <g id="deco">
+    <rect x="32" y="368" width="230" height="100" rx="6" class="box"/>
+    <text x="42" y="387" class="name">Deco mesh router</text>
+    <text x="42" y="403" class="m">Router, DHCP and Wi-Fi</text>
+    <text x="42" y="417" class="m">LAN 192.0.2.0/24</text>
+    <text x="42" y="431" class="cd">DHCP DNS: VIP 192.0.2.20</text>
+  </g>
+    <polyline points="147,154 147,182" class="l wan"/>
+    <polyline points="147,240 147,268" class="l wan"/>
+    <polyline points="147,340 147,368" class="l wan"/>
+    <text x="155" y="358" class="m s">WAN</text>
+  </g>
+    <polyline points="147,468 147,500 1080,500" class="l lan"/>
+    <text x="160" y="494" class="cl s">LAN 192.0.2.0/24, flat, no VLANs</text>
+    <polyline points="147,500 147,560" class="l lan"/>
+  <g id="clients">
+    <rect x="32" y="560" width="230" height="86" rx="6" class="box"/>
+    <text x="42" y="579" class="name">Clients</text>
+    <text x="42" y="595" class="m">Wired and Wi-Fi devices</text>
+    <text x="42" y="609" class="m">Gaming PC (Phase 4 monitor,</text>
+    <text x="42" y="623" class="m">moved off in Phase 6)</text>
+  </g>
+  <g id="ha-dns">
+    <rect x="310" y="110" width="470" height="330" rx="6" class="panel"/>
+    <text x="324" y="132" class="h">HA DNS</text>
+    <text x="400" y="132" class="m s">Keepalived VRRP, one floating VIP</text>
+  <g id="vip">
+    <rect x="440" y="150" width="210" height="58" rx="6" class="boxa"/>
+    <text x="450" y="169" class="name">DNS VIP</text>
+    <text x="450" y="185" class="cd">192.0.2.20 port 53</text>
+  </g>
+  <g id="dns-primary">
+    <rect x="326" y="250" width="210" height="128" rx="6" class="box"/>
+    <text x="336" y="269" class="name">dns-primary</text>
+    <text x="336" y="285" class="m">Raspberry Pi</text>
+    <text x="336" y="299" class="m">192.0.2.60</text>
+    <text x="336" y="313" class="m">Pi-hole</text>
+    <text x="336" y="327" class="m">Unbound 127.0.0.1#5335</text>
+    <text x="336" y="341" class="m">Keepalived, VIP owner</text>
+  </g>
+  <g id="dns-secondary">
+    <rect x="554" y="250" width="210" height="128" rx="6" class="box"/>
+    <text x="564" y="269" class="name">dns-secondary</text>
+    <text x="564" y="285" class="m">Raspberry Pi</text>
+    <text x="564" y="299" class="m">192.0.2.61</text>
+    <text x="564" y="313" class="m">Pi-hole</text>
+    <text x="564" y="327" class="m">Unbound 127.0.0.1#5335</text>
+    <text x="564" y="341" class="m">Keepalived, standby</text>
+  </g>
+    <polyline points="510,208 510,230 431,230 431,250" class="l dns"/>
+    <polyline points="580,208 580,230 659,230 659,250" class="l off"/>
+    <text x="437" y="244" class="cd s">holds VIP</text>
+    <text x="665" y="244" class="d s">takes VIP on failure</text>
+    <polyline points="536,300 554,300" class="l off"/>
+    <text x="545" y="396" class="m s" text-anchor="middle">Gravity Sync between nodes</text>
+    <text x="545" y="410" class="d s" text-anchor="middle">(later replaced by Nebula Sync)</text>
+    <polyline points="431,378 431,500" class="l lan"/>
+    <polyline points="659,378 659,500" class="l lan"/>
+  </g>
+  <g id="proxmox">
+    <polyline points="900,500 900,540" class="l lan"/>
+    <rect x="310" y="540" width="770" height="260" rx="6" class="panel"/>
+    <rect x="310" y="540" width="770" height="260" rx="6" class="grp"/>
+    <text x="324" y="562" class="name">Proxmox host</text>
+    <text x="450" y="562" class="m">192.0.2.80, hypervisor (Phase 6)</text>
+  <g id="omada">
+    <rect x="326" y="580" width="236" height="86" rx="6" class="box"/>
+    <text x="336" y="599" class="name">Omada Controller</text>
+    <text x="336" y="615" class="m">LXC, 192.0.2.10</text>
+    <text x="336" y="629" class="d">Retired later</text>
+  </g>
+  <g id="metrics">
+    <rect x="580" y="580" width="236" height="114" rx="6" class="box"/>
+    <text x="590" y="599" class="name">Monitoring VM</text>
+    <text x="590" y="615" class="m">Docker, 192.0.2.81</text>
+    <text x="590" y="629" class="m">Prometheus, Grafana</text>
+    <text x="590" y="643" class="m">Alertmanager</text>
+    <text x="590" y="657" class="m">Node and Blackbox exporters</text>
+  </g>
+  <g id="rustdesk">
+    <rect x="834" y="580" width="230" height="86" rx="6" class="box"/>
+    <text x="844" y="599" class="name">RustDesk VM</text>
+    <text x="844" y="615" class="m">192.0.2.83</text>
+    <text x="844" y="629" class="m">LAN-only remote desktop</text>
+  </g>
+  <g id="subnet-router">
+    <rect x="834" y="690" width="230" height="100" rx="6" class="box"/>
+    <text x="844" y="709" class="name">Subnet router VM</text>
+    <text x="844" y="725" class="m">Debian, 192.0.2.84</text>
+    <text x="844" y="739" class="m">Tailscale, advertises</text>
+    <text x="844" y="753" class="m">192.0.2.0/24 (Phase 5.5)</text>
+  </g>
+    <text x="326" y="724" class="m s">Monitoring scrapes both DNS nodes and</text>
+    <text x="326" y="738" class="m s">probes the VIP, the nodes and services.</text>
+    <text x="326" y="760" class="d s">Moved from the gaming PC in Phase 6.</text>
+  </g>
+  <g id="tailnet">
+    <rect x="1150" y="690" width="220" height="72" rx="6" class="boxd"/>
+    <text x="1160" y="709" class="name">Tailnet</text>
+    <text x="1160" y="725" class="m">Trusted remote devices</text>
+    <text x="1160" y="739" class="m">no port forwards</text>
+  </g>
+    <polyline points="1064,726 1150,726" class="l ts"/>
+    <text x="1107" y="718" class="ct s" text-anchor="middle">WireGuard</text>
+  <g id="discord">
+    <rect x="1150" y="580" width="220" height="58" rx="6" class="boxd"/>
+    <text x="1160" y="599" class="name">Discord</text>
+    <text x="1160" y="615" class="m">Alert channel, external</text>
+  </g>
+    <polyline points="816,610 826,610 826,572 1130,572 1130,609 1150,609" class="l mon"/>
+    <text x="1000" y="566" class="cm s" text-anchor="middle">Alertmanager webhook</text>
+  <g id="roots">
+    <rect x="830" y="250" width="230" height="72" rx="6" class="boxd"/>
+    <text x="840" y="269" class="name">Root, TLD and</text>
+    <text x="840" y="285" class="m">authoritative servers</text>
+    <text x="840" y="299" class="m">on the internet</text>
+  </g>
+    <polyline points="764,286 830,286" class="l dns"/>
+    <text x="797" y="278" class="cd s" text-anchor="middle">recursion</text>
+    <rect x="1110" y="110" width="360" height="250" rx="6" class="panel"/>
+    <text x="1124" y="132" class="h">Legend</text>
+    <line x1="1124" y1="142" x2="1456" y2="142" class="rule"/>
+    <polyline points="1126,156 1160,156" class="l lan"/>
+    <text x="1172" y="160" class="m">LAN, untagged</text>
+    <polyline points="1126,176 1160,176" class="l wan"/>
+    <text x="1172" y="180" class="m">WAN chain</text>
+    <polyline points="1126,196 1160,196" class="l dns"/>
+    <text x="1172" y="200" class="m">DNS path</text>
+    <polyline points="1126,216 1160,216" class="l ts"/>
+    <text x="1172" y="220" class="m">Tailscale</text>
+    <polyline points="1126,236 1160,236" class="l mon"/>
+    <text x="1172" y="240" class="m">Alerts</text>
+    <polyline points="1126,256 1160,256" class="l off"/>
+    <text x="1172" y="260" class="m">Standby or sync</text>
+    <rect x="1126" y="278" width="34" height="16" rx="6" class="boxd"/>
+    <text x="1172" y="290" class="m">Not managed by the lab</text>
+    <rect x="1126" y="302" width="34" height="16" rx="6" class="boxa"/>
+    <text x="1172" y="314" class="m">Entry point clients use</text>
+    <rect x="1110" y="380" width="360" height="180" rx="6" class="panel"/>
+    <text x="1124" y="402" class="h">Since closeout</text>
+    <line x1="1124" y1="412" x2="1456" y2="412" class="rule"/>
+    <text x="1124" y="432" class="m">Router and switch moved to a managed</text>
+    <text x="1124" y="450" class="m">core, then to UniFi on 2026-09-27.</text>
+    <text x="1124" y="468" class="m">Deco is now in AP mode only.</text>
+    <text x="1124" y="486" class="m">Omada is retired. Monitoring moved</text>
+    <text x="1124" y="504" class="m">to another VM. Nebula Sync replaced</text>
+    <text x="1124" y="522" class="m">Gravity Sync. See the netlab repo.</text>
+</svg>
