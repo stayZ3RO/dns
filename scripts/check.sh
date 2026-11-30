@@ -42,3 +42,6 @@ python3 scripts/check-phase-index.py
 
 python3 scripts/check-secret-paths.py
 python3 scripts/test-secret-policy.py
+
+promtool check rules configs/phase-4-monitoring-alerting/alert.rules.yml
+promtool test rules tests/both-nodes-down.yml

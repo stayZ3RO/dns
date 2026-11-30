@@ -20,7 +20,7 @@ groups:
           description: "Node Exporter is not reachable for {{ $labels.instance }}."
 
       - alert: BothNodesDown
-        expr: sum(up{job="node"} == 0) >= 2
+        expr: count(up{job="node"} == 0) >= 2
         for: 2m
         labels:
           severity: critical

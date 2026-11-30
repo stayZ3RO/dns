@@ -1,0 +1,113 @@
+{
+  "rule_files": [
+    "../configs/phase-4-monitoring-alerting/alert.rules.yml"
+  ],
+  "evaluation_interval": "1m",
+  "tests": [
+    {
+      "name": "both down",
+      "interval": "1m",
+      "input_series": [
+        {
+          "series": "up{job=\"node\",instance=\"dns-0\"}",
+          "values": "0x5"
+        },
+        {
+          "series": "up{job=\"node\",instance=\"dns-1\"}",
+          "values": "0x5"
+        }
+      ],
+      "alert_rule_test": [
+        {
+          "eval_time": "1m",
+          "alertname": "BothNodesDown",
+          "exp_alerts": []
+        },
+        {
+          "eval_time": "2m",
+          "alertname": "BothNodesDown",
+          "exp_alerts": [
+            {
+              "exp_labels": {
+                "severity": "critical"
+              },
+              "exp_annotations": {
+                "summary": "Both monitored nodes are down",
+                "description": "Both Pi nodes are unreachable from Prometheus."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "one down",
+      "interval": "1m",
+      "input_series": [
+        {
+          "series": "up{job=\"node\",instance=\"dns-0\"}",
+          "values": "0x5"
+        },
+        {
+          "series": "up{job=\"node\",instance=\"dns-1\"}",
+          "values": "1x5"
+        }
+      ],
+      "alert_rule_test": [
+        {
+          "eval_time": "1m",
+          "alertname": "BothNodesDown",
+          "exp_alerts": []
+        },
+        {
+          "eval_time": "2m",
+          "alertname": "BothNodesDown",
+          "exp_alerts": []
+        }
+      ]
+    },
+    {
+      "name": "both up",
+      "interval": "1m",
+      "input_series": [
+        {
+          "series": "up{job=\"node\",instance=\"dns-0\"}",
+          "values": "1x5"
+        },
+        {
+          "series": "up{job=\"node\",instance=\"dns-1\"}",
+          "values": "1x5"
+        }
+      ],
+      "alert_rule_test": [
+        {
+          "eval_time": "1m",
+          "alertname": "BothNodesDown",
+          "exp_alerts": []
+        },
+        {
+          "eval_time": "2m",
+          "alertname": "BothNodesDown",
+          "exp_alerts": []
+        }
+      ]
+    },
+    {
+      "name": "absent",
+      "interval": "1m",
+      "input_series": [],
+      "alert_rule_test": [
+        {
+          "eval_time": "1m",
+          "alertname": "BothNodesDown",
+          "exp_alerts": []
+        },
+        {
+          "eval_time": "2m",
+          "alertname": "BothNodesDown",
+          "exp_alerts": []
+        }
+      ]
+    }
+  ]
+}

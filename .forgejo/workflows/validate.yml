@@ -25,6 +25,7 @@ jobs:
             git \
             gzip \
             python3 \
+            prometheus \
             tar
 
       - name: Install gitleaks
@@ -107,3 +108,8 @@ jobs:
         run: |
           python3 scripts/check-secret-paths.py
           python3 scripts/test-secret-policy.py
+
+      - name: Prometheus rule regression tests
+        run: |
+          promtool check rules configs/phase-4-monitoring-alerting/alert.rules.yml
+          promtool test rules tests/both-nodes-down.yml
