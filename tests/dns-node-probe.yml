@@ -1,0 +1,176 @@
+{
+  "rule_files": [
+    "../configs/phase-4-monitoring-alerting/alert.rules.yml"
+  ],
+  "evaluation_interval": "1m",
+  "tests": [
+    {
+      "name": "primary failed (VIP and metrics healthy)",
+      "interval": "1m",
+      "input_series": [
+        {
+          "series": "probe_success{job=\"dns_nodes\",instance=\"192.0.2.60:53\"}",
+          "values": "0x5"
+        },
+        {
+          "series": "probe_success{job=\"dns_nodes\",instance=\"192.0.2.61:53\"}",
+          "values": "1x5"
+        },
+        {
+          "series": "probe_success{job=\"dns_vip\",instance=\"192.0.2.20:53\"}",
+          "values": "1x5"
+        },
+        {
+          "series": "up{job=\"node\",instance=\"dns-primary\"}",
+          "values": "1x5"
+        },
+        {
+          "series": "up{job=\"node\",instance=\"dns-secondary\"}",
+          "values": "1x5"
+        }
+      ],
+      "alert_rule_test": [
+        {
+          "eval_time": "1m",
+          "alertname": "DNSNodeProbeFailed",
+          "exp_alerts": []
+        },
+        {
+          "eval_time": "2m",
+          "alertname": "DNSNodeProbeFailed",
+          "exp_alerts": [
+            {
+              "exp_labels": {
+                "job": "dns_nodes",
+                "instance": "192.0.2.60:53",
+                "severity": "warning"
+              },
+              "exp_annotations": {
+                "summary": "Direct DNS node probe failed",
+                "description": "DNS is not answering on 192.0.2.60:53."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "secondary failed (VIP and metrics healthy)",
+      "interval": "1m",
+      "input_series": [
+        {
+          "series": "probe_success{job=\"dns_nodes\",instance=\"192.0.2.60:53\"}",
+          "values": "1x5"
+        },
+        {
+          "series": "probe_success{job=\"dns_nodes\",instance=\"192.0.2.61:53\"}",
+          "values": "0x5"
+        },
+        {
+          "series": "probe_success{job=\"dns_vip\",instance=\"192.0.2.20:53\"}",
+          "values": "1x5"
+        },
+        {
+          "series": "up{job=\"node\",instance=\"dns-primary\"}",
+          "values": "1x5"
+        },
+        {
+          "series": "up{job=\"node\",instance=\"dns-secondary\"}",
+          "values": "1x5"
+        }
+      ],
+      "alert_rule_test": [
+        {
+          "eval_time": "1m",
+          "alertname": "DNSNodeProbeFailed",
+          "exp_alerts": []
+        },
+        {
+          "eval_time": "2m",
+          "alertname": "DNSNodeProbeFailed",
+          "exp_alerts": [
+            {
+              "exp_labels": {
+                "job": "dns_nodes",
+                "instance": "192.0.2.61:53",
+                "severity": "warning"
+              },
+              "exp_annotations": {
+                "summary": "Direct DNS node probe failed",
+                "description": "DNS is not answering on 192.0.2.61:53."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "healthy (VIP and metrics healthy)",
+      "interval": "1m",
+      "input_series": [
+        {
+          "series": "probe_success{job=\"dns_nodes\",instance=\"192.0.2.60:53\"}",
+          "values": "1x5"
+        },
+        {
+          "series": "probe_success{job=\"dns_nodes\",instance=\"192.0.2.61:53\"}",
+          "values": "1x5"
+        },
+        {
+          "series": "probe_success{job=\"dns_vip\",instance=\"192.0.2.20:53\"}",
+          "values": "1x5"
+        },
+        {
+          "series": "up{job=\"node\",instance=\"dns-primary\"}",
+          "values": "1x5"
+        },
+        {
+          "series": "up{job=\"node\",instance=\"dns-secondary\"}",
+          "values": "1x5"
+        }
+      ],
+      "alert_rule_test": [
+        {
+          "eval_time": "1m",
+          "alertname": "DNSNodeProbeFailed",
+          "exp_alerts": []
+        },
+        {
+          "eval_time": "2m",
+          "alertname": "DNSNodeProbeFailed",
+          "exp_alerts": []
+        }
+      ]
+    },
+    {
+      "name": "absent (VIP and metrics healthy)",
+      "interval": "1m",
+      "input_series": [
+        {
+          "series": "probe_success{job=\"dns_vip\",instance=\"192.0.2.20:53\"}",
+          "values": "1x5"
+        },
+        {
+          "series": "up{job=\"node\",instance=\"dns-primary\"}",
+          "values": "1x5"
+        },
+        {
+          "series": "up{job=\"node\",instance=\"dns-secondary\"}",
+          "values": "1x5"
+        }
+      ],
+      "alert_rule_test": [
+        {
+          "eval_time": "1m",
+          "alertname": "DNSNodeProbeFailed",
+          "exp_alerts": []
+        },
+        {
+          "eval_time": "2m",
+          "alertname": "DNSNodeProbeFailed",
+          "exp_alerts": []
+        }
+      ]
+    }
+  ]
+}
