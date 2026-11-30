@@ -1,0 +1,12 @@
+# Explicit opt-in; use with docker-compose.yml. No notification secret in Git.
+services:
+  alertmanager:
+    image: prom/alertmanager:v0.28.1
+    volumes:
+      - ./alertmanager.discord.yml:/etc/alertmanager/alertmanager.yml:ro
+      - type: bind
+        source: ${ALERTMANAGER_SECRET_DIR:?Set an absolute secret directory outside the checkout}/discord_webhook_url
+        target: /etc/alertmanager/secrets/discord_webhook_url
+        read_only: true
+        bind:
+          create_host_path: false

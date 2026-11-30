@@ -26,6 +26,7 @@ jobs:
             gzip \
             python3 \
             prometheus \
+            python3-yaml \
             tar
 
       - name: Install gitleaks
@@ -113,3 +114,23 @@ jobs:
         run: |
           promtool check rules configs/phase-4-monitoring-alerting/alert.rules.yml
           promtool test rules tests/both-nodes-down.yml tests/dns-node-probe.yml
+
+      - name: Install Alertmanager test tools
+        run: |
+          set -eu
+          case "$(uname -m)" in
+            x86_64) arch=amd64 ;;
+            aarch64|arm64) arch=arm64 ;;
+            *) exit 1 ;;
+          esac
+          tools=$(mktemp -d)
+          asset="alertmanager-0.28.1.linux-$arch.tar.gz"
+          url=https://github.com/prometheus/alertmanager/releases/download/v0.28.1
+          curl -fsSL "$url/$asset" -o "$tools/$asset"
+          curl -fsSL "$url/sha256sums.txt" -o "$tools/sha256sums.txt"
+          (cd "$tools" && grep "  $asset$" sha256sums.txt | sha256sum -c -)
+          tar -xzf "$tools/$asset" -C "$tools" --strip-components=1
+          printf '%s\n' "$tools" >> "$GITHUB_PATH"
+
+      - name: Isolated Discord notification test
+        run: python3 scripts/test-discord-notifications.py
